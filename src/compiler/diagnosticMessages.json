@@ -4087,7 +4087,7 @@
         "category": "Error",
         "code": 6045
     },
-    "Argument for '{0}' option must be: {1}.": {
+    "Argument for '{0}' option must be: {1} got: {2}.": {
         "category": "Error",
         "code": 6046
     },

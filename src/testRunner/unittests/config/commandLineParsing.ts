@@ -108,8 +108,8 @@ namespace ts {
                 {
                     errors: [{
                         messageText: "Argument for '--lib' option must be: 'es5', 'es6' [...]",
-                        category: Diagnostics.Argument_for_0_option_must_be_Colon_1.category,
-                        code: Diagnostics.Argument_for_0_option_must_be_Colon_1.code,
+                        category: Diagnostics.Argument_for_0_option_must_be_Colon_1_got_Colon_2.category,
+                        code: Diagnostics.Argument_for_0_option_must_be_Colon_1_got_Colon_2.code,
                         file: undefined,
                         start: undefined,
                         length: undefined,
@@ -134,8 +134,8 @@ namespace ts {
                         length: undefined,
                     }, {
                         messageText: "Argument for '--jsx' option must be: 'preserve', 'react-native', 'react', 'react-jsx', 'react-jsxdev'.",
-                        category: Diagnostics.Argument_for_0_option_must_be_Colon_1.category,
-                        code: Diagnostics.Argument_for_0_option_must_be_Colon_1.code,
+                        category: Diagnostics.Argument_for_0_option_must_be_Colon_1_got_Colon_2.category,
+                        code: Diagnostics.Argument_for_0_option_must_be_Colon_1_got_Colon_2.code,
 
                         file: undefined,
                         start: undefined,
@@ -160,8 +160,8 @@ namespace ts {
                         length: undefined,
                     }, {
                         messageText: "Argument for '--module' option must be: 'none', 'commonjs', 'amd', 'system', 'umd', 'es6', 'es2015', 'es2020', 'esnext'.",
-                        category: Diagnostics.Argument_for_0_option_must_be_Colon_1.category,
-                        code: Diagnostics.Argument_for_0_option_must_be_Colon_1.code,
+                        category: Diagnostics.Argument_for_0_option_must_be_Colon_1_got_Colon_2.category,
+                        code: Diagnostics.Argument_for_0_option_must_be_Colon_1_got_Colon_2.code,
 
                         file: undefined,
                         start: undefined,
@@ -186,8 +186,8 @@ namespace ts {
                         length: undefined,
                     }, {
                         messageText: "Argument for '--newLine' option must be: 'crlf', 'lf'.",
-                        category: Diagnostics.Argument_for_0_option_must_be_Colon_1.category,
-                        code: Diagnostics.Argument_for_0_option_must_be_Colon_1.code,
+                        category: Diagnostics.Argument_for_0_option_must_be_Colon_1_got_Colon_2.category,
+                        code: Diagnostics.Argument_for_0_option_must_be_Colon_1_got_Colon_2.code,
 
                         file: undefined,
                         start: undefined,
@@ -212,8 +212,8 @@ namespace ts {
                         length: undefined,
                     }, {
                         messageText: "Argument for '--target' option must be: 'es3', 'es5', 'es6', 'es2015', 'es2016', 'es2017', 'es2018', 'es2019', 'es2020', 'es2021', 'esnext'.",
-                        category: Diagnostics.Argument_for_0_option_must_be_Colon_1.category,
-                        code: Diagnostics.Argument_for_0_option_must_be_Colon_1.code,
+                        category: Diagnostics.Argument_for_0_option_must_be_Colon_1_got_Colon_2.category,
+                        code: Diagnostics.Argument_for_0_option_must_be_Colon_1_got_Colon_2.code,
 
                         file: undefined,
                         start: undefined,
@@ -238,8 +238,8 @@ namespace ts {
                         length: undefined,
                     }, {
                         messageText: "Argument for '--moduleResolution' option must be: 'node', 'classic'.",
-                        category: Diagnostics.Argument_for_0_option_must_be_Colon_1.category,
-                        code: Diagnostics.Argument_for_0_option_must_be_Colon_1.code,
+                        category: Diagnostics.Argument_for_0_option_must_be_Colon_1_got_Colon_2.category,
+                        code: Diagnostics.Argument_for_0_option_must_be_Colon_1_got_Colon_2.code,
 
                         file: undefined,
                         start: undefined,
@@ -310,8 +310,8 @@ namespace ts {
                 {
                     errors: [{
                         messageText: "Argument for '--lib' option must be: 'es5', 'es6' [...].",
-                        category: Diagnostics.Argument_for_0_option_must_be_Colon_1.category,
-                        code: Diagnostics.Argument_for_0_option_must_be_Colon_1.code,
+                        category: Diagnostics.Argument_for_0_option_must_be_Colon_1_got_Colon_2.category,
+                        code: Diagnostics.Argument_for_0_option_must_be_Colon_1_got_Colon_2.code,
                         file: undefined,
                         start: undefined,
                         length: undefined,
@@ -329,8 +329,8 @@ namespace ts {
                 {
                     errors: [{
                         messageText: "Argument for '--lib' option must be: 'es5', 'es6', [...]",
-                        category: Diagnostics.Argument_for_0_option_must_be_Colon_1.category,
-                        code: Diagnostics.Argument_for_0_option_must_be_Colon_1.code,
+                        category: Diagnostics.Argument_for_0_option_must_be_Colon_1_got_Colon_2.category,
+                        code: Diagnostics.Argument_for_0_option_must_be_Colon_1_got_Colon_2.code,
                         file: undefined,
                         start: undefined,
                         length: undefined,
@@ -668,8 +668,8 @@ namespace ts {
                             },
                             {
                                 messageText: "Argument for '--fallbackPolling' option must be: 'fixedinterval', 'priorityinterval', 'dynamicpriority', 'fixedchunksize'.",
-                                category: Diagnostics.Argument_for_0_option_must_be_Colon_1.category,
-                                code: Diagnostics.Argument_for_0_option_must_be_Colon_1.code,
+                                category: Diagnostics.Argument_for_0_option_must_be_Colon_1_got_Colon_2.category,
+                                code: Diagnostics.Argument_for_0_option_must_be_Colon_1_got_Colon_2.code,
                                 file: undefined,
                                 start: undefined,
                                 length: undefined
@@ -993,8 +993,8 @@ namespace ts {
                             },
                             {
                                 messageText: "Argument for '--fallbackPolling' option must be: 'fixedinterval', 'priorityinterval', 'dynamicpriority', 'fixedchunksize'.",
-                                category: Diagnostics.Argument_for_0_option_must_be_Colon_1.category,
-                                code: Diagnostics.Argument_for_0_option_must_be_Colon_1.code,
+                                category: Diagnostics.Argument_for_0_option_must_be_Colon_1_got_Colon_2.category,
+                                code: Diagnostics.Argument_for_0_option_must_be_Colon_1_got_Colon_2.code,
                                 file: undefined,
                                 start: undefined,
                                 length: undefined

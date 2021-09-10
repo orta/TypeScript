@@ -1,0 +1,6 @@
+error TS6046: Argument for '--newLine' option must be: 'crlf', 'lf' got: undefined.
+
+
+!!! error TS6046: Argument for '--newLine' option must be: 'crlf', 'lf' got: undefined.
+==== file.ts (0 errors) ====
+    export const x = 0

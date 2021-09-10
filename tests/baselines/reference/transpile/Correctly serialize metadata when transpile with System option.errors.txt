@@ -1,0 +1,6 @@
+error TS6046: Argument for '--newLine' option must be: 'crlf', 'lf' got: undefined.
+
+
+!!! error TS6046: Argument for '--newLine' option must be: 'crlf', 'lf' got: undefined.
+==== file.ts (0 errors) ====
+    import * as ng from "angular2/core";declare function foo(...args: any[]);@fooexport class MyClass1 {    constructor(private _elementRef: ng.ElementRef){}}

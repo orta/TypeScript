@@ -344,7 +344,7 @@ namespace Harness {
                         const errors: ts.Diagnostic[] = [];
                         options[option.name] = optionValue(option, value, errors);
                         if (errors.length > 0) {
-                            throw new Error(`Unknown value '${value}' for compiler option '${name}'.`);
+                            throw new Error(`Unknown value '${value}' for compiler option '${name}'.\n\n     ${JSON.stringify(errors)}`);
                         }
                     }
                     else {

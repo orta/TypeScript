@@ -2229,7 +2229,7 @@
         </Str>
         <Disp Icon="Str" />
       </Item>
-      <Item ItemId=";Argument_for_0_option_must_be_Colon_1_6046" ItemType="0" PsrId="306" Leaf="true">
+      <Item ItemId=";Argument_for_0_option_must_be_Colon_1_got_Colon_2_6046" ItemType="0" PsrId="306" Leaf="true">
         <Str Cat="Text">
           <Val><![CDATA[Argument for '{0}' option must be: {1}.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">

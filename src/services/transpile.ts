@@ -134,9 +134,10 @@ namespace ts {
                 options[opt.name] = parseCustomTypeOption(opt, value, diagnostics);
             }
             else {
-                if (!forEachEntry(opt.type, v => v === value)) {
+                const notMatched = forEachEntry(opt.type, v => v === value && v);
+                if (notMatched !== undefined) {
                     // Supplied value isn't a valid enum value.
-                    diagnostics.push(createCompilerDiagnosticForInvalidCustomType(opt));
+                    diagnostics.push(createCompilerDiagnosticForInvalidCustomType(opt, String(notMatched)));
                 }
             }
         }

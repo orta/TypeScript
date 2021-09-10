@@ -1358,13 +1358,13 @@ namespace ts {
     }
 
     /* @internal */
-    export function createCompilerDiagnosticForInvalidCustomType(opt: CommandLineOptionOfCustomType): Diagnostic {
-        return createDiagnosticForInvalidCustomType(opt, createCompilerDiagnostic);
+    export function createCompilerDiagnosticForInvalidCustomType(opt: CommandLineOptionOfCustomType, passedValue: { toString(): string }): Diagnostic {
+        return createDiagnosticForInvalidCustomType(opt, passedValue, createCompilerDiagnostic);
     }
 
-    function createDiagnosticForInvalidCustomType(opt: CommandLineOptionOfCustomType, createDiagnostic: (message: DiagnosticMessage, arg0: string, arg1: string) => Diagnostic): Diagnostic {
+    function createDiagnosticForInvalidCustomType(opt: CommandLineOptionOfCustomType, passedValue: { toString(): string }, createDiagnostic: (message: DiagnosticMessage, arg0: string, arg1: string, arg2: string) => Diagnostic): Diagnostic {
         const namesOfType = arrayFrom(opt.type.keys()).map(key => `'${key}'`).join(", ");
-        return createDiagnostic(Diagnostics.Argument_for_0_option_must_be_Colon_1, `--${opt.name}`, namesOfType);
+        return createDiagnostic(Diagnostics.Argument_for_0_option_must_be_Colon_1_got_Colon_2, `--${opt.name}`, namesOfType, passedValue.toString());
     }
 
     /* @internal */
@@ -2077,7 +2077,8 @@ namespace ts {
                             errors.push(
                                 createDiagnosticForInvalidCustomType(
                                     customOption,
-                                    (message, arg0, arg1) => createDiagnosticForNodeInSourceFile(sourceFile, valueExpression, message, arg0, arg1)
+                                    text,
+                                    (message, arg0, arg1, arg2) => createDiagnosticForNodeInSourceFile(sourceFile, valueExpression, message, arg0, arg1, arg2)
                                 )
                             );
                             invalidReported = true;
@@ -3141,7 +3142,7 @@ namespace ts {
             return validateJsonOptionValue(opt, val, errors);
         }
         else {
-            errors.push(createCompilerDiagnosticForInvalidCustomType(opt));
+            errors.push(createCompilerDiagnosticForInvalidCustomType(opt, value));
         }
     }
 
