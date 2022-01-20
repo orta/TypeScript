@@ -4651,7 +4651,10 @@ namespace ts {
             if (typeNode === undefined) return Debug.fail("should always get typenode");
             // The unresolved type gets a synthesized comment on `any` to hint to users that it's not a plain `any`.
             // Otherwise, we always strip comments out.
-            const options: PrinterOptions = { removeComments: type !== unresolvedType };
+            console.log("tts!");
+
+            // TODO: Not hardcoded!
+            const options: PrinterOptions = { removeComments: type !== unresolvedType, useTerminalHrefs: true };
 
             const printer = createPrinter(options);
             const sourceFile = enclosingDeclaration && getSourceFileOfNode(enclosingDeclaration);

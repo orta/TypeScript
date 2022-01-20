@@ -8231,6 +8231,7 @@ namespace ts {
         /*@internal*/ preserveSourceNewlines?: boolean;
         /*@internal*/ terminateUnterminatedLiterals?: boolean;
         /*@internal*/ relativeToBuildInfo?: (path: string) => string;
+        /*@internal*/ useTerminalHrefs?: boolean
     }
 
     /* @internal */

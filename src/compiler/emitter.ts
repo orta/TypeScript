@@ -863,6 +863,8 @@ namespace ts {
             onAfterEmitToken
         } = handlers;
 
+        printerOptions.useTerminalHrefs = true;
+
         const extendedDiagnostics = !!printerOptions.extendedDiagnostics;
         const newLine = getNewLineCharacter(printerOptions);
         const moduleKind = getEmitModuleKind(printerOptions);
@@ -3256,7 +3258,14 @@ namespace ts {
             writeKeyword("class");
             if (node.name) {
                 writeSpace();
-                emitIdentifierName(node.name);
+                if (printerOptions.useTerminalHrefs) {
+                    // TODO: This need to handle using emitIdentifierName
+                    emitTerminalLinkForName(node.name, node.name?.symbol);
+                }
+                else {
+                    emitIdentifierName(node.name);
+                }
+                // emitIdentifierName(node.name);
             }
 
             const indentedFlag = getEmitFlags(node) & EmitFlags.Indented;
@@ -3277,12 +3286,38 @@ namespace ts {
             }
         }
 
+        function emitTerminalLinkForName(identifier: Node, _symbol: Symbol | undefined) {
+            // if (!symbol) {
+            //     console.log("no symbol");
+            //     emit(identifier);
+            // }
+            // else {
+                console.log("---");
+                const parts = createOutputUtils(sys, {}).getHyperlinkParts();
+                writer.rawWrite(parts.prefix);
+                emit(identifier);
+
+                writer.rawWrite(parts.separator);
+                const sourceFile = getSourceFileOfNode(identifier);
+                // const firstDeclaration = identifier  // symbol.declarations[0];
+                writer.rawWrite("file://" + sourceFile.fileName);
+                writer.rawWrite(parts.suffix);
+            // }
+        }
+
+
         function emitInterfaceDeclaration(node: InterfaceDeclaration) {
             emitDecorators(node, node.decorators);
             emitModifiers(node, node.modifiers);
             writeKeyword("interface");
             writeSpace();
-            emit(node.name);
+            // emit(node.name);
+            if (printerOptions.useTerminalHrefs) {
+                emitTerminalLinkForName(node.name, node.symbol);
+            }
+            else {
+                emit(node.name);
+            }
             emitTypeParameters(node, node.typeParameters);
             emitList(node, node.heritageClauses, ListFormat.HeritageClauses);
             writeSpace();
@@ -3296,7 +3331,14 @@ namespace ts {
             emitModifiers(node, node.modifiers);
             writeKeyword("type");
             writeSpace();
-            emit(node.name);
+            if (printerOptions.useTerminalHrefs) {
+                emitTerminalLinkForName(node.name, node.symbol);
+            }
+            else {
+                emit(node.name);
+            }
+
+            // emit(node.name);
             emitTypeParameters(node, node.typeParameters);
             writeSpace();
             writePunctuation("=");
