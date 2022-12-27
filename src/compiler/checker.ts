@@ -541,6 +541,7 @@ import {
     isJSDocConstructSignature,
     isJSDocFunctionType,
     isJSDocIndexSignature,
+    isJSDocLinkImport,
     isJSDocLinkLike,
     isJSDocMemberName,
     isJSDocNameReference,
@@ -718,6 +719,7 @@ import {
     JSDocImplementsTag,
     JSDocLink,
     JSDocLinkCode,
+    JSDocLinkImport,
     JSDocLinkPlain,
     JSDocMemberName,
     JSDocNullableType,
@@ -38701,9 +38703,14 @@ export function createTypeChecker(host: TypeCheckerHost): TypeChecker {
         checkSourceElement(node.typeExpression);
     }
 
-    function checkJSDocLinkLikeTag(node: JSDocLink | JSDocLinkCode | JSDocLinkPlain) {
-        if (node.name) {
-            resolveJSDocMemberName(node.name, /*ignoreErrors*/ true);
+    function checkJSDocLinkLikeTag(node: JSDocLink | JSDocLinkCode | JSDocLinkPlain | JSDocLinkImport) {
+        if (isJSDocLinkImport(node)) {
+            checkImportType(node.import);
+        }
+        else {
+            if (node.name) {
+                resolveJSDocMemberName(node.name, /*ignoreErrors*/ true);
+            }
         }
     }
 

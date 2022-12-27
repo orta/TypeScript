@@ -91,6 +91,7 @@ import {
     JSDocImplementsTag,
     JSDocLink,
     JSDocLinkCode,
+    JSDocLinkImport,
     JSDocLinkPlain,
     JSDocMemberName,
     JSDocNamepathType,
@@ -1052,6 +1053,10 @@ export function isJSDocLinkCode(node: Node): node is JSDocLinkCode {
 
 export function isJSDocLinkPlain(node: Node): node is JSDocLinkPlain {
     return node.kind === SyntaxKind.JSDocLinkPlain;
+}
+
+export function isJSDocLinkImport(node: Node): node is JSDocLinkImport {
+    return node.kind === SyntaxKind.JSDocLinkImport;
 }
 
 export function isJSDocAllType(node: Node): node is JSDocAllType {

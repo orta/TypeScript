@@ -244,6 +244,7 @@ import {
     JSDocLink,
     JSDocLinkCode,
     JSDocLinkDisplayPart,
+    JSDocLinkImport,
     JSDocLinkPlain,
     JSDocTypedefTag,
     JsTyping,
@@ -351,6 +352,7 @@ import {
     visitEachChild,
     VoidExpression,
     YieldExpression,
+    isJSDocLinkImport,
 } from "./_namespaces/ts";
 
 // These utilities are common to multiple language service features.
@@ -2869,28 +2871,33 @@ export function linkPart(text: string) {
 }
 
 /** @internal */
-export function buildLinkParts(link: JSDocLink | JSDocLinkCode | JSDocLinkPlain, checker?: TypeChecker): SymbolDisplayPart[] {
+export function buildLinkParts(link: JSDocLink | JSDocLinkCode | JSDocLinkImport | JSDocLinkPlain, checker?: TypeChecker): SymbolDisplayPart[] {
     const prefix = isJSDocLink(link) ? "link"
         : isJSDocLinkCode(link) ? "linkcode"
         : "linkplain";
     const parts = [linkPart(`{@${prefix} `)];
-    if (!link.name) {
-        if (link.text) {
-            parts.push(linkTextPart(link.text));
-        }
+    if (isJSDocLinkImport(link)) {
+        parts.push(textPart("(import blah blah)"));
     }
     else {
-        const symbol = checker?.getSymbolAtLocation(link.name);
-        const suffix = findLinkNameEnd(link.text);
-        const name = getTextOfNode(link.name) + link.text.slice(0, suffix);
-        const text = skipSeparatorFromLinkText(link.text.slice(suffix));
-        const decl = symbol?.valueDeclaration || symbol?.declarations?.[0];
-        if (decl) {
-            parts.push(linkNamePart(name, decl));
-            if (text) parts.push(linkTextPart(text));
+        if (!link.name) {
+            if (link.text) {
+                parts.push(linkTextPart(link.text));
+            }
         }
         else {
-            parts.push(linkTextPart(name + (suffix ? "" : " ") + text));
+            const symbol = checker?.getSymbolAtLocation(link.name);
+            const suffix = findLinkNameEnd(link.text);
+            const name = getTextOfNode(link.name) + link.text.slice(0, suffix);
+            const text = skipSeparatorFromLinkText(link.text.slice(suffix));
+            const decl = symbol?.valueDeclaration || symbol?.declarations?.[0];
+            if (decl) {
+                parts.push(linkNamePart(name, decl));
+                if (text) parts.push(linkTextPart(text));
+            }
+            else {
+                parts.push(linkTextPart(name + (suffix ? "" : " ") + text));
+            }
         }
     }
     parts.push(linkPart("}"));

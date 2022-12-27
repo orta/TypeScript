@@ -170,6 +170,7 @@ import {
     JSDocImplementsTag,
     JSDocLink,
     JSDocLinkCode,
+    JSDocLinkImport,
     JSDocLinkPlain,
     JSDocMemberName,
     JSDocNameReference,
@@ -1114,6 +1115,9 @@ const forEachChildTable: ForEachChildTable = {
     [SyntaxKind.JSDocLink]: forEachChildInJSDocLinkCodeOrPlain,
     [SyntaxKind.JSDocLinkCode]: forEachChildInJSDocLinkCodeOrPlain,
     [SyntaxKind.JSDocLinkPlain]: forEachChildInJSDocLinkCodeOrPlain,
+    [SyntaxKind.JSDocLinkImport]: function forEachChildInJSDocLinkImport<T>(node: JSDocLinkImport, cbNode: (node: Node) => T | undefined, _cbNodes?: (nodes: NodeArray<Node>) => T | undefined): T | undefined {
+        return visitNode(cbNode, node.import);
+    },
     [SyntaxKind.JSDocTypeLiteral]: function forEachChildInJSDocTypeLiteral<T>(node: JSDocTypeLiteral, cbNode: (node: Node) => T | undefined, _cbNodes?: (nodes: NodeArray<Node>) => T | undefined): T | undefined {
         return forEach(node.jsDocPropertyTags, cbNode);
     },

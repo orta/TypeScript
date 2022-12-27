@@ -411,6 +411,7 @@ export const enum SyntaxKind {
     JSDocLink,
     JSDocLinkCode,
     JSDocLinkPlain,
+    JSDocLinkImport,
     JSDocTag,
     JSDocAugmentsTag,
     JSDocImplementsTag,
@@ -991,6 +992,7 @@ export type ForEachChildNodes =
     | JSDocSignature
     | JSDocLink
     | JSDocLinkCode
+    | JSDocLinkImport
     | JSDocLinkPlain
     | JSDocTypeLiteral
     | JSDocUnknownTag
@@ -3962,6 +3964,11 @@ export interface JSDocLinkPlain extends Node {
     readonly kind: SyntaxKind.JSDocLinkPlain;
     readonly name?: EntityName | JSDocMemberName;
     text: string;
+}
+
+export interface JSDocLinkImport extends Node {
+    readonly kind: SyntaxKind.JSDocLinkImport;
+    import: ImportTypeNode;
 }
 
 export type JSDocComment = JSDocText | JSDocLink | JSDocLinkCode | JSDocLinkPlain;
@@ -8526,6 +8533,8 @@ export interface NodeFactory {
     updateJSDocLink(node: JSDocLink, name: EntityName | JSDocMemberName | undefined, text: string): JSDocLink;
     createJSDocLinkCode(name: EntityName | JSDocMemberName | undefined, text: string): JSDocLinkCode;
     updateJSDocLinkCode(node: JSDocLinkCode, name: EntityName | JSDocMemberName | undefined, text: string): JSDocLinkCode;
+    createJSDocLinkImport(importType: ImportTypeNode): JSDocLinkImport;
+    updateJSDocLinkImport(node: JSDocLinkImport, importType: ImportTypeNode): JSDocLinkImport;
     createJSDocLinkPlain(name: EntityName | JSDocMemberName | undefined, text: string): JSDocLinkPlain;
     updateJSDocLinkPlain(node: JSDocLinkPlain, name: EntityName | JSDocMemberName | undefined, text: string): JSDocLinkPlain;
     createJSDocTypeLiteral(jsDocPropertyTags?: readonly JSDocPropertyLikeTag[], isArrayType?: boolean): JSDocTypeLiteral;

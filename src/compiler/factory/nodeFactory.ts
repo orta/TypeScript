@@ -231,6 +231,7 @@ import {
     JSDocImplementsTag,
     JSDocLink,
     JSDocLinkCode,
+    JSDocLinkImport,
     JSDocLinkPlain,
     JSDocMemberName,
     JSDocNamepathType,
@@ -849,6 +850,8 @@ export function createNodeFactory(flags: NodeFactoryFlags, baseFactory: BaseNode
         updateJSDocLinkCode,
         createJSDocLinkPlain,
         updateJSDocLinkPlain,
+        createJSDocLinkImport,
+        updateJSDocLinkImport,
         // lazily load factory members for JSDoc tags with similar structure
         get createJSDocTypeTag() { return getJSDocTypeLikeTagCreateFunction<JSDocTypeTag>(SyntaxKind.JSDocTypeTag); },
         get updateJSDocTypeTag() { return getJSDocTypeLikeTagUpdateFunction<JSDocTypeTag>(SyntaxKind.JSDocTypeTag); },
@@ -5444,6 +5447,21 @@ export function createNodeFactory(flags: NodeFactoryFlags, baseFactory: BaseNode
     function updateJSDocLinkPlain(node: JSDocLinkPlain, name: EntityName | JSDocMemberName | undefined, text: string): JSDocLinkPlain {
         return node.name !== name
             ? update(createJSDocLinkPlain(name, text), node)
+            : node;
+    }
+
+
+    // @api
+    function createJSDocLinkImport(importType: ImportTypeNode): JSDocLinkImport {
+        const node = createBaseNode<JSDocLinkImport>(SyntaxKind.JSDocLinkImport);
+        node.import = importType;
+        return node;
+    }
+
+    // @api
+    function updateJSDocLinkImport(node: JSDocLinkImport, importType: ImportTypeNode): JSDocLinkImport {
+        return node.import !== importType
+            ? update(createJSDocLinkImport(importType), node)
             : node;
     }
 

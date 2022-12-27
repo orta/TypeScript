@@ -4327,37 +4327,38 @@ declare namespace ts {
         JSDocLink = 327,
         JSDocLinkCode = 328,
         JSDocLinkPlain = 329,
-        JSDocTag = 330,
-        JSDocAugmentsTag = 331,
-        JSDocImplementsTag = 332,
-        JSDocAuthorTag = 333,
-        JSDocDeprecatedTag = 334,
-        JSDocClassTag = 335,
-        JSDocPublicTag = 336,
-        JSDocPrivateTag = 337,
-        JSDocProtectedTag = 338,
-        JSDocReadonlyTag = 339,
-        JSDocOverrideTag = 340,
-        JSDocCallbackTag = 341,
-        JSDocOverloadTag = 342,
-        JSDocEnumTag = 343,
-        JSDocParameterTag = 344,
-        JSDocReturnTag = 345,
-        JSDocThisTag = 346,
-        JSDocTypeTag = 347,
-        JSDocTemplateTag = 348,
-        JSDocTypedefTag = 349,
-        JSDocSeeTag = 350,
-        JSDocPropertyTag = 351,
-        JSDocThrowsTag = 352,
-        SyntaxList = 353,
-        NotEmittedStatement = 354,
-        PartiallyEmittedExpression = 355,
-        CommaListExpression = 356,
-        MergeDeclarationMarker = 357,
-        EndOfDeclarationMarker = 358,
-        SyntheticReferenceExpression = 359,
-        Count = 360,
+        JSDocLinkImport = 330,
+        JSDocTag = 331,
+        JSDocAugmentsTag = 332,
+        JSDocImplementsTag = 333,
+        JSDocAuthorTag = 334,
+        JSDocDeprecatedTag = 335,
+        JSDocClassTag = 336,
+        JSDocPublicTag = 337,
+        JSDocPrivateTag = 338,
+        JSDocProtectedTag = 339,
+        JSDocReadonlyTag = 340,
+        JSDocOverrideTag = 341,
+        JSDocCallbackTag = 342,
+        JSDocOverloadTag = 343,
+        JSDocEnumTag = 344,
+        JSDocParameterTag = 345,
+        JSDocReturnTag = 346,
+        JSDocThisTag = 347,
+        JSDocTypeTag = 348,
+        JSDocTemplateTag = 349,
+        JSDocTypedefTag = 350,
+        JSDocSeeTag = 351,
+        JSDocPropertyTag = 352,
+        JSDocThrowsTag = 353,
+        SyntaxList = 354,
+        NotEmittedStatement = 355,
+        PartiallyEmittedExpression = 356,
+        CommaListExpression = 357,
+        MergeDeclarationMarker = 358,
+        EndOfDeclarationMarker = 359,
+        SyntheticReferenceExpression = 360,
+        Count = 361,
         FirstAssignment = 63,
         LastAssignment = 78,
         FirstCompoundAssignment = 64,
@@ -4386,9 +4387,9 @@ declare namespace ts {
         LastStatement = 256,
         FirstNode = 163,
         FirstJSDocNode = 312,
-        LastJSDocNode = 352,
-        FirstJSDocTagNode = 330,
-        LastJSDocTagNode = 352
+        LastJSDocNode = 353,
+        FirstJSDocTagNode = 331,
+        LastJSDocTagNode = 353
     }
     type TriviaSyntaxKind = SyntaxKind.SingleLineCommentTrivia | SyntaxKind.MultiLineCommentTrivia | SyntaxKind.NewLineTrivia | SyntaxKind.WhitespaceTrivia | SyntaxKind.ShebangTrivia | SyntaxKind.ConflictMarkerTrivia;
     type LiteralSyntaxKind = SyntaxKind.NumericLiteral | SyntaxKind.BigIntLiteral | SyntaxKind.StringLiteral | SyntaxKind.JsxText | SyntaxKind.JsxTextAllWhiteSpaces | SyntaxKind.RegularExpressionLiteral | SyntaxKind.NoSubstitutionTemplateLiteral;
@@ -5858,6 +5859,10 @@ declare namespace ts {
         readonly kind: SyntaxKind.JSDocLinkPlain;
         readonly name?: EntityName | JSDocMemberName;
         text: string;
+    }
+    interface JSDocLinkImport extends Node {
+        readonly kind: SyntaxKind.JSDocLinkImport;
+        import: ImportTypeNode;
     }
     type JSDocComment = JSDocText | JSDocLink | JSDocLinkCode | JSDocLinkPlain;
     interface JSDocText extends Node {
@@ -7781,6 +7786,8 @@ declare namespace ts {
         updateJSDocLink(node: JSDocLink, name: EntityName | JSDocMemberName | undefined, text: string): JSDocLink;
         createJSDocLinkCode(name: EntityName | JSDocMemberName | undefined, text: string): JSDocLinkCode;
         updateJSDocLinkCode(node: JSDocLinkCode, name: EntityName | JSDocMemberName | undefined, text: string): JSDocLinkCode;
+        createJSDocLinkImport(importType: ImportTypeNode): JSDocLinkImport;
+        updateJSDocLinkImport(node: JSDocLinkImport, importType: ImportTypeNode): JSDocLinkImport;
         createJSDocLinkPlain(name: EntityName | JSDocMemberName | undefined, text: string): JSDocLinkPlain;
         updateJSDocLinkPlain(node: JSDocLinkPlain, name: EntityName | JSDocMemberName | undefined, text: string): JSDocLinkPlain;
         createJSDocTypeLiteral(jsDocPropertyTags?: readonly JSDocPropertyLikeTag[], isArrayType?: boolean): JSDocTypeLiteral;
@@ -9043,6 +9050,7 @@ declare namespace ts {
     function isJSDocLink(node: Node): node is JSDocLink;
     function isJSDocLinkCode(node: Node): node is JSDocLinkCode;
     function isJSDocLinkPlain(node: Node): node is JSDocLinkPlain;
+    function isJSDocLinkImport(node: Node): node is JSDocLinkImport;
     function isJSDocAllType(node: Node): node is JSDocAllType;
     function isJSDocUnknownType(node: Node): node is JSDocUnknownType;
     function isJSDocNullableType(node: Node): node is JSDocNullableType;
