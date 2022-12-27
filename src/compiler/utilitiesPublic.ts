@@ -168,6 +168,7 @@ import {
     JSDocImplementsTag,
     JSDocLink,
     JSDocLinkCode,
+    JSDocLinkImport,
     JSDocLinkPlain,
     JSDocNamespaceBody,
     JSDocOverrideTag,
@@ -267,6 +268,7 @@ import {
     UnparsedNode,
     UnparsedTextLike,
     VariableDeclaration,
+    isJSDocLinkImport,
 } from "./_namespaces/ts";
 
 export function isExternalModuleNameRelative(moduleName: string): boolean {
@@ -1191,13 +1193,19 @@ export function getTextOfJSDocComment(comment?: string | NodeArray<JSDocComment>
         : comment?.map(c => c.kind === SyntaxKind.JSDocText ? c.text : formatJSDocLink(c)).join("");
 }
 
-function formatJSDocLink(link: JSDocLink | JSDocLinkCode | JSDocLinkPlain) {
-    const kind = link.kind === SyntaxKind.JSDocLink ? "link"
-        : link.kind === SyntaxKind.JSDocLinkCode ? "linkcode"
-        : "linkplain";
-    const name = link.name ? entityNameToString(link.name) : "";
-    const space = link.name && link.text.startsWith("://") ? "" : " ";
-    return `{@${kind} ${name}${space}${link.text}}`;
+function formatJSDocLink(link: JSDocLink | JSDocLinkCode | JSDocLinkPlain | JSDocLinkImport) {
+    if (isJSDocLinkImport(link)) {
+        // TODO: ???
+        return `{@${link.kind} ${link.import.kind}}`;
+    }
+    else {
+        const kind = link.kind === SyntaxKind.JSDocLink ? "link"
+            : link.kind === SyntaxKind.JSDocLinkCode ? "linkcode"
+            : "linkplain";
+        const name = link.name ? entityNameToString(link.name) : "";
+        const space = link.name && link.text.startsWith("://") ? "" : " ";
+        return `{@${kind} ${name}${space}${link.text}}`;
+    }
 }
 
 /**

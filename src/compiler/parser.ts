@@ -8941,10 +8941,14 @@ namespace Parser {
                 skipWhitespace();
                 // parseEntityName logs an error for non-identifier, so create a MissingNode ourselves to avoid the error
                 const p2 = getNodePos();
-                let name: EntityName | JSDocMemberName | undefined = tokenIsIdentifierOrKeyword(token())
-                    ? parseEntityName(/*allowReservedWords*/ true)
-                    : undefined;
+                let name: EntityName | JSDocMemberName | JSDocLinkImport | undefined = tokenIsIdentifierOrKeyword(token())
+                    ? parseJSDocLinkImport() ?  : parseEntityName(/*allowReservedWords*/ true) : undefined;
                 if (name) {
+                    if (token() === SyntaxKind.Identifier && isIdentifier(name) && name === "import") {
+                        console.log("OK")
+
+                        debugger
+                    }
                     while (token() === SyntaxKind.PrivateIdentifier) {
                         reScanHashToken(); // rescan #id as # id
                         nextTokenJSDoc(); // then skip the #
