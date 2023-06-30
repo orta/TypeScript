@@ -33268,7 +33268,7 @@ export function createTypeChecker(host: TypeCheckerHost): TypeChecker {
                     if (diags) {
                         for (const d of diags) {
                             if (last.declaration && candidatesForArgumentError.length > 3) {
-                                addRelatedInfo(d, createDiagnosticForNode(last.declaration, Diagnostics.The_last_overload_is_declared_here));
+                                addRelatedInfo(d, createDiagnosticForNode(last.declaration, Diagnostics.The_last_overload_is_declared_here_Colon));
                             }
                             addImplementationSuccessElaboration(last, d);
                             diagnostics.add(d);
