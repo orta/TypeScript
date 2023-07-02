@@ -6933,6 +6933,8 @@ export interface DiagnosticMessage {
     reportsDeprecated?: {};
     /** @internal */
     elidedInCompatabilityPyramid?: boolean;
+    /** @internal */
+    // relatedTypes?: Type[];
 }
 
 /** @internal */
@@ -6968,6 +6970,7 @@ export interface Diagnostic extends DiagnosticRelatedInformation {
     source?: string;
     relatedInformation?: DiagnosticRelatedInformation[];
     /** @internal */ skippedOn?: keyof CompilerOptions;
+    /** @internal */ relatedTypes?: Type[];
 }
 
 /** @internal */

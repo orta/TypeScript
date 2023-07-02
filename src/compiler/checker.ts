@@ -20382,6 +20382,7 @@ export function createTypeChecker(host: TypeCheckerHost): TypeChecker {
                 (errorOutputContainer.errors || (errorOutputContainer.errors = [])).push(diag);
             }
             if (!errorOutputContainer || !errorOutputContainer.skipLogging) {
+                diag.relatedTypes = [source, target]
                 diagnostics.add(diag);
             }
         }
@@ -20522,17 +20523,22 @@ export function createTypeChecker(host: TypeCheckerHost): TypeChecker {
                 // Actually do the last relation error
                 reportRelationError(/*message*/ undefined, ...info);
             }
+            // msg.relatedTypes = [source, target]
         }
 
         function reportError(message: DiagnosticMessage, ...args: DiagnosticArguments): void {
             Debug.assert(!!errorNode);
+            // console.log("report errors", message, args)
+
             if (incompatibleStack) reportIncompatibleStack();
             if (message.elidedInCompatabilityPyramid) return;
             errorInfo = chainDiagnosticMessages(errorInfo, message, ...args);
+            // errorInfo.relatedTypes =[]
         }
 
         function associateRelatedInfo(info: DiagnosticRelatedInformation) {
             Debug.assert(!!errorInfo);
+            console.log("adding related")
             if (!relatedInfo) {
                 relatedInfo = [info];
             }
@@ -20598,6 +20604,7 @@ export function createTypeChecker(host: TypeCheckerHost): TypeChecker {
                         }
                     }
                     message = Diagnostics.Type_0_is_not_assignable_to_type_1;
+                    
                 }
             }
             else if (message === Diagnostics.Argument_of_type_0_is_not_assignable_to_parameter_of_type_1
@@ -33268,7 +33275,7 @@ export function createTypeChecker(host: TypeCheckerHost): TypeChecker {
                     if (diags) {
                         for (const d of diags) {
                             if (last.declaration && candidatesForArgumentError.length > 3) {
-                                addRelatedInfo(d, createDiagnosticForNode(last.declaration, Diagnostics.The_last_overload_is_declared_here_Colon));
+                                addRelatedInfo(d, createDiagnosticForNode(last.declaration, Diagnostics.The_last_overload_is_declared_here));
                             }
                             addImplementationSuccessElaboration(last, d);
                             diagnostics.add(d);
