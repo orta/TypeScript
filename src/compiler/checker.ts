@@ -20328,8 +20328,8 @@ export function createTypeChecker(host: TypeCheckerHost): TypeChecker {
         let errorInfo: DiagnosticMessageChain | undefined;
         let relatedInfo: [DiagnosticRelatedInformation, ...DiagnosticRelatedInformation[]] | undefined;
         let maybeKeys: string[];
-        let sourceStack: Type[];
-        let targetStack: Type[];
+        let sourceStack!: Type[];
+        let targetStack!: Type[];
         let maybeCount = 0;
         let sourceDepth = 0;
         let targetDepth = 0;
@@ -20382,7 +20382,7 @@ export function createTypeChecker(host: TypeCheckerHost): TypeChecker {
                 (errorOutputContainer.errors || (errorOutputContainer.errors = [])).push(diag);
             }
             if (!errorOutputContainer || !errorOutputContainer.skipLogging) {
-                diag.relatedTypes = [source, target]
+                diag.relatedTypes = [source, target, sourceStack, targetStack];
                 diagnostics.add(diag);
             }
         }

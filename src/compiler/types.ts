@@ -6970,7 +6970,7 @@ export interface Diagnostic extends DiagnosticRelatedInformation {
     source?: string;
     relatedInformation?: DiagnosticRelatedInformation[];
     /** @internal */ skippedOn?: keyof CompilerOptions;
-    /** @internal */ relatedTypes?: Type[];
+    /** @internal */ relatedTypes?: [source:Type, target: Type, sourceStack: Type[], targetStack: Type[]];
 }
 
 /** @internal */
